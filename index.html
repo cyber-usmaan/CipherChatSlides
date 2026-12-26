@@ -311,8 +311,8 @@ html:active-view-transition-type(curtain-back) ::view-transition-old(root) { ani
       <path class="arr" d="M530 160 L578 215"/>
     </svg>
     <ul class="clean r" style="--d:3">
-      <li>The fingerprint shown to users is the first 128 bits of SHA-256 over the public key.</li>
-      <li>The private key is never stored in plain form. Only its wrapped copy is written to <code>db.json</code>.</li>
+      <li><strong>Private Key Encryption:</strong> PBKDF2-SHA256 (200,000 iterations) derives a 256-bit key from the user's password. AES-256-GCM uses this key to encrypt the private key before storing it in <code>db.json</code>.</li>
+      <li><strong>Login & Decryption:</strong> During login, the same key is derived again to decrypt the private key. An incorrect password or modified encrypted data causes decryption to fail. Once unlocked, the private key enables the client to derive shared encryption keys for individual contacts using <code>X25519 and HKDF-SHA256.</code></li>
     </ul>
   </div>
 </section>
